@@ -349,7 +349,8 @@ def _run_mock_simulation(idf_path: str, epw_path: str) -> None:
         heat_out = hvac_power
 
         # Temperature change (°C per timestep)
-        dt = (heat_in - heat_out) / (50000 * thermal_mass)  # 50kJ/°C thermal mass
+        # Using a realistic building thermal mass (5,000,000 J/°C) to prevent numerical instability
+        dt = (heat_in - heat_out) / (5_000_000 * thermal_mass)  
         dt *= (TIMESTEP_MINUTES * 60)  # Scale by timestep duration
         zone_temp += dt + random.gauss(0, 0.05)
 

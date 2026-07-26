@@ -149,6 +149,11 @@ def _send_chat_request(
         payload["tools"] = tools
         payload["tool_choice"] = "auto"
 
+    # Fast-fail if the URL is still the placeholder
+    if "<GCP_IP>" in LLM_BASE_URL:
+        print(f"   ⚠️  LLM_URL contains placeholder '<GCP_IP>'. Skipping network request.")
+        return None
+
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             t0 = time.time()
