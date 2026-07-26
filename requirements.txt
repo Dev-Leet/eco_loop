@@ -1,0 +1,21 @@
+# ==============================================================
+# Eco-Loop: Core Dependencies
+# ==============================================================
+# Note: pyenergyplus is bundled with the EnergyPlus installation.
+# Set PYTHONPATH to include: <EnergyPlus_Install_Dir>/
+# e.g., export PYTHONPATH="/usr/local/EnergyPlus-24-1-0:$PYTHONPATH"
+# ==============================================================
+
+# --- HTTP / LLM Communication ---
+requests>=2.31.0
+
+# --- Dashboard & Visualization ---
+streamlit>=1.30.0
+plotly>=5.18.0
+
+# --- Data Processing ---
+pandas>=2.1.0
+numpy>=1.26.0
+
+# --- Configuration ---
+python-dotenv>=1.0.0

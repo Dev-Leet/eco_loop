@@ -1,0 +1,49 @@
+# ==========================
+# Eco-Loop .gitignore
+# ==========================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment secrets
+.env
+
+# EnergyPlus output
+output/
+*.eso
+*.err
+*.rdd
+*.mdd
+*.end
+*.eio
+*.csv
+!requirements.txt
+
+# But DO track the simulation log if you want to show demo data
+# Uncomment this to include demo data in the repo:
+# !simulation_log.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit
+.streamlit/
